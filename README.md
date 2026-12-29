@@ -3,6 +3,9 @@
 > **A modern, privacy-first WhatsApp chat viewer that runs 100% locally in your browser.**  
 > Upload any exported `.zip`, `.txt`, `.json`, or decrypted Android `msgstore.db` file and explore it inside a faithful WhatsApp replica—with zero servers, zero uploads, and rich analytics.
 
+**🌐 Live Demo:** [https://wa-chat-visualizer.vercel.app](https://wa-chat-visualizer.vercel.app)
+
+![Live Demo](https://img.shields.io/badge/Live_Demo-wa--chat--visualizer.vercel.app-134d37?style=flat-square&logo=vercel&logoColor=white)
 ![Built with React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
