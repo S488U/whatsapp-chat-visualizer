@@ -3,7 +3,7 @@
 > **A modern, privacy-first WhatsApp chat viewer that runs 100% locally in your browser.**  
 > Upload any exported `.zip`, `.txt`, `.json`, or decrypted Android `msgstore.db` file and explore it inside a faithful WhatsApp replica—with zero servers, zero uploads, and rich analytics.
 
-**🌐 Live Demo:** [https://wa-chat-visualizer.vercel.app](https://wa-chat-visualizer.vercel.app)
+**Live Demo:** [https://wa-chat-visualizer.vercel.app](https://wa-chat-visualizer.vercel.app)
 
 ![Live Demo](https://img.shields.io/badge/Live_Demo-wa--chat--visualizer.vercel.app-134d37?style=flat-square&logo=vercel&logoColor=white)
 ![Built with React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
@@ -16,13 +16,13 @@
 
 ---
 
-## ✨ Built with Vibe Coding
+## Built with Vibe Coding
 
 This **entire project was created by vibe coding**—iteratively designed, built, refined, and polished through natural-language prompts and rapid feedback loops with AI. Every feature, parser edge case, visual tweak, responsive breakpoint, and refactor evolved conversationally from an initial idea into a complete client-side web app.
 
 ---
 
-## 🔒 Privacy First
+## Privacy First
 
 Your personal chats **never leave your device**.
 
@@ -33,7 +33,7 @@ Your personal chats **never leave your device**.
 
 ---
 
-## 🚀 Features
+## Features
 
 ### Faithful Modern WhatsApp UI
 - **Modern Dark & Light Themes** — Deeper obsidian-slate dark mode (`#0b1014`), charcoal incoming bubbles (`#1f272a`), forest-emerald outgoing bubbles (`#134d37`), sky-blue read ticks & playhead (`#53bdeb`), automatic **System / Light / Dark** switching with FOUC prevention.
@@ -76,7 +76,7 @@ Your personal chats **never leave your device**.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Tool | Purpose |
 | --- | --- |
@@ -91,7 +91,7 @@ Your personal chats **never leave your device**.
 
 ---
 
-## 📦 Getting Started
+## Getting Started
 
 ```bash
 git clone https://github.com/S488U/whatsapp-chat-visualizer.git
@@ -114,7 +114,7 @@ Open the local URL printed by Vite (typically `http://localhost:5173/`) and drop
 
 ---
 
-## 📤 How to Export a WhatsApp Chat
+## How to Export a WhatsApp Chat
 
 - **Android**: Open chat → `⋮` → **More** → **Export chat** → **Include media** (`.zip`) or **Without media** (`.txt`).
 - **iOS**: Open chat → tap contact/group name → **Export Chat** → **Attach Media** (`.zip`) or **Without Media**.
@@ -150,7 +150,7 @@ Standard WhatsApp `.txt`/`.zip` exports strip reply references and emoji reactio
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 src/
@@ -199,7 +199,7 @@ src/
 
 ---
 
-## ⚠️ Notes & Limitations
+## Notes & Limitations
 
 - Standard WhatsApp `.zip`/`.txt` exports do **not** include reply/quote IDs, emoji reactions, or read-receipt states.
 - For `msgstore.db` imports, backups must already be **decrypted** (`.crypt14`/`.crypt15` encrypted backups cannot be read directly). Media binaries aren't embedded inside `msgstore.db`, so media rows display clean placeholders with filenames when present.
@@ -207,6 +207,6 @@ src/
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
