@@ -1,4 +1,13 @@
 import type { ChatMessage, MediaStore } from './types';
+import {
+  PNG_BODY_FONT,
+  PNG_BODY_LINE_HEIGHT,
+  PNG_META_FONT,
+  PNG_REPLY_FONT,
+  PNG_REPLY_LINE_HEIGHT,
+  PNG_SENDER_FONT,
+  wrapTextForCanvas,
+} from './textLayout';
 import { formatShortDateLabel } from './whatsappParser';
 
 export interface RenderPngOptions {
@@ -62,48 +71,6 @@ function drawRoundRect(
   ctx.arcTo(x, y + h, x, y, rad);
   ctx.arcTo(x, y, x + w, y, rad);
   ctx.closePath();
-}
-
-function wrapText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  maxWidth: number,
-): string[] {
-  const result: string[] = [];
-  const paragraphs = text.split('\n');
-  for (const para of paragraphs) {
-    if (!para) {
-      result.push('');
-      continue;
-    }
-    const words = para.split(' ');
-    let line = '';
-    for (const word of words) {
-      const test = line ? `${line} ${word}` : word;
-      if (ctx.measureText(test).width <= maxWidth) {
-        line = test;
-      } else {
-        if (line) result.push(line);
-        // Break overly long single words/URLs
-        if (ctx.measureText(word).width > maxWidth) {
-          let chunk = '';
-          for (const ch of word) {
-            if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
-              result.push(chunk);
-              chunk = ch;
-            } else {
-              chunk += ch;
-            }
-          }
-          line = chunk;
-        } else {
-          line = word;
-        }
-      }
-    }
-    if (line) result.push(line);
-  }
-  return result.length > 0 ? result : [''];
 }
 
 function drawDoubleTick(
@@ -191,9 +158,9 @@ export async function renderChatMessagesToPng(
   const maxBubbleW = Math.round(width * 0.78);
   const bubblePadX = 14;
   const bubblePadY = 10;
-  const fontBody = '14.5px "Segoe UI", Roboto, system-ui, sans-serif';
-  const fontSender = '600 12px "Segoe UI", Roboto, system-ui, sans-serif';
-  const fontMeta = '11px "Segoe UI", Roboto, system-ui, sans-serif';
+  const fontBody = PNG_BODY_FONT;
+  const fontSender = PNG_SENDER_FONT;
+  const fontMeta = PNG_META_FONT;
 
   // Sort chronologically
   const sorted = [...messages].sort((a, b) => a.id - b.id);
@@ -268,30 +235,40 @@ export async function renderChatMessagesToPng(
     const textContent = img
       ? m.text
       : m.text || getFallbackLabel(m);
-    const lines = textContent
-      ? wrapText(mctx, textContent, maxBubbleW - bubblePadX * 2)
-      : [];
+    const wrappedBody = textContent
+      ? wrapTextForCanvas(
+          textContent,
+          maxBubbleW - bubblePadX * 2,
+          fontBody,
+          PNG_BODY_LINE_HEIGHT,
+        )
+      : { lines: [], maxLineWidth: 0, height: 0 };
+    const lines = wrappedBody.lines;
 
     let replyLines: string[] = [];
+    let replyMaxW = 0;
     if (m.replyTo) {
-      replyLines = wrapText(mctx, m.replyTo.text, maxBubbleW - bubblePadX * 2 - 14).slice(0, 2);
+      const wrappedReply = wrapTextForCanvas(
+        m.replyTo.text,
+        maxBubbleW - bubblePadX * 2 - 14,
+        PNG_REPLY_FONT,
+        PNG_REPLY_LINE_HEIGHT,
+      );
+      replyLines = wrappedReply.lines.slice(0, 2);
+      replyMaxW = wrappedReply.maxLineWidth;
     }
 
     mctx.font = fontMeta;
     const metaText = `${m.edited ? 'Edited ' : ''}${m.timeLabel.toLowerCase()}`;
     const metaW = mctx.measureText(metaText).width + (isOut ? 20 : 4);
 
-    mctx.font = fontBody;
-    let contentW = Math.max(metaW, imgW);
-    for (const ln of lines) {
-      contentW = Math.max(contentW, mctx.measureText(ln).width);
-    }
+    let contentW = Math.max(metaW, imgW, Math.ceil(wrappedBody.maxLineWidth));
     if (showSender && m.sender) {
       mctx.font = fontSender;
       contentW = Math.max(contentW, mctx.measureText(nameOf(m.sender)).width);
     }
     if (replyLines.length > 0) {
-      contentW = Math.max(contentW, 180);
+      contentW = Math.max(contentW, Math.min(maxBubbleW - bubblePadX * 2, Math.max(180, Math.ceil(replyMaxW + 14))));
     }
 
     const isPureSticker = m.attachment?.kind === 'sticker' && img && !textContent;
@@ -436,10 +413,10 @@ export async function renderChatMessagesToPng(
       ctx.fill();
       ctx.font = fontSender;
       ctx.fillText(nameOf(b.msg.replyTo.sender), bx + bubblePadX + 6, innerY + 4);
-      ctx.font = '12px "Segoe UI", Roboto, system-ui, sans-serif';
+      ctx.font = PNG_REPLY_FONT;
       ctx.fillStyle = p.sub;
       b.replyLines.forEach((rl, i) => {
-        ctx.fillText(rl, bx + bubblePadX + 6, innerY + 20 + i * 16);
+        ctx.fillText(rl, bx + bubblePadX + 6, innerY + 20 + i * PNG_REPLY_LINE_HEIGHT);
       });
       innerY += rh + 8;
     }

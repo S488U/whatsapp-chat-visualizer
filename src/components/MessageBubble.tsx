@@ -906,7 +906,7 @@ export const MessageBubble = memo(function MessageBubble({
 
         {/* TEXT MESSAGE */}
         {message.kind === 'text' && (
-          <div className={isEmojiJumbo ? 'text-center' : 'text-[14.2px] leading-[1.38] break-words whitespace-pre-wrap'}>
+          <div className={isEmojiJumbo ? 'text-center' : 'text-[length:var(--wa-body-size)] leading-[var(--wa-body-lh)] break-words whitespace-pre-wrap'}>
             {isEmojiJumbo ? (
               <div className="flex flex-col items-end">
                 <span

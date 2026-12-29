@@ -16,6 +16,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ChatMessage, ParsedChat } from '../lib/types';
 import { getSenderColor } from '../lib/whatsappParser';
+import { clearTextLayoutCache, estimateMessageRowHeight } from '../lib/textLayout';
 import { voicePlayerStore } from '../lib/voicePlayerStore';
 import { Avatar } from './Avatar';
 import { ChatSearchBar, type SearchMediaFilter } from './ChatSearchBar';
@@ -74,6 +75,9 @@ export function ChatView({
 }: ChatViewProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const [containerWidth, setContainerWidth] = useState<number>(() =>
+    typeof window !== 'undefined' ? Math.max(320, window.innerWidth - 360) : 720,
+  );
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -219,6 +223,27 @@ export function ChatView({
     return results;
   }, [visibleTimeline, searchQuery, senderFilter, mediaFilter, regexError, compiledRegex, starredIds, nameOf]);
 
+  // Keep live scroll-container width in sync for accurate Pretext virtualizer heights
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setContainerWidth(el.clientWidth || 720);
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver((entries) => {
+      const next = Math.round(entries[0]?.contentRect.width ?? 0);
+      if (next > 0) setContainerWidth((prev) => (Math.abs(prev - next) >= 4 ? next : prev));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [chat.id]);
+
+  // Clear Pretext preparation cache when switching chats to keep memory lean
+  useEffect(() => {
+    return () => {
+      clearTextLayoutCache();
+    };
+  }, [chat.id]);
+
   const virtualizer = useVirtualizer({
     count: visibleTimeline.length,
     getScrollElement: () => scrollRef.current,
@@ -227,13 +252,8 @@ export function ChatView({
       if (!item) return 48;
       if (item.type === 'date') return 42;
       const m = item.message;
-      if (m.kind === 'system') return 44;
-      if (m.kind === 'media' && m.attachment?.kind === 'sticker') return 168;
-      if (m.kind === 'media' && (m.attachment?.kind === 'image' || m.attachment?.kind === 'video')) return 280;
-      if (m.kind === 'media' && m.attachment?.kind === 'voice') return 72;
-      if (m.kind === 'media' && m.attachment?.kind === 'document') return 94;
-      if (m.kind === 'location') return 188;
-      return Math.max(44, Math.min(260, 44 + Math.ceil(m.text.length / 55) * 19));
+      const isOut = m.sender !== null && m.sender === meSender;
+      return estimateMessageRowHeight(m, containerWidth, chat.isGroup, isOut);
     },
     overscan: 14,
   });

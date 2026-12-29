@@ -82,6 +82,11 @@
   --wa-voice-mic: #53bdeb;
   --wa-danger: light-dark(#d93025, #f15c6d);
 
+  /* Shared typography tokens synced with src/lib/textLayout.ts */
+  --wa-font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --wa-body-size: 14.2px;
+  --wa-body-lh: 19.6px;
+
   /* Scrollbar */
   --wa-scroll-thumb: light-dark(rgba(11, 20, 26, 0.24), rgba(255, 255, 255, 0.2));
   --wa-scroll-track: transparent;
@@ -151,8 +156,7 @@ body,
   overflow: hidden;
   background-color: var(--wa-app-bg);
   color: var(--wa-text-primary);
-  font-family:
-    'Segoe UI', 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--wa-font-family);
   -webkit-font-smoothing: antialiased;
 }
 
