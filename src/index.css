@@ -1,0 +1,301 @@
+@import "tailwindcss";
+
+/*
+ * Modern WhatsApp UI Design Tokens (2025/2026 Refresh)
+ * Matches the deeper obsidian-slate dark mode (#0b1014), cool charcoal incoming
+ * bubbles (#1f272a), rich forest-emerald outgoing bubbles (#134d37), vibrant
+ * brand green (#21c063), sky-blue playhead/read ticks (#53bdeb), and rounded
+ * pill bubbles + floating pill composer bar.
+ */
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Core Surfaces */
+  --wa-app-bg: light-dark(#e9e6df, #080c0f);
+  --wa-panel-bg: light-dark(#ffffff, #0b1014);
+  --wa-panel-hover: light-dark(#f4f5f6, #161d22);
+  --wa-panel-active: light-dark(#eef1f3, #1f272a);
+  --wa-header-bg: light-dark(#ffffff, #0b1014);
+  --wa-subheader-bg: light-dark(#f7f8f9, #12181c);
+  --wa-input-bg: light-dark(#f0f2f5, #1f272a);
+  --wa-search-bg: light-dark(#f0f2f5, #1f272a);
+  --wa-composer-bg: light-dark(#ffffff, #1f272a);
+  --wa-card-bg: light-dark(#f4f6f7, #161d22);
+
+  /* Wallpaper */
+  --wa-chat-bg: light-dark(#f2ece3, #0b1014);
+  --wa-doodle-color: light-dark(rgba(11, 20, 26, 0.068), rgba(233, 237, 239, 0.082));
+
+  /* Message Bubbles */
+  --wa-bubble-in: light-dark(#ffffff, #1f272a);
+  --wa-bubble-out: light-dark(#d8fdd2, #134d37);
+  --wa-bubble-in-inner: light-dark(#f2f4f5, #151b1f);
+  --wa-bubble-out-inner: light-dark(#c5f4be, #0e3f2d);
+  --wa-bubble-shadow: light-dark(
+    0 1px 1px rgba(11, 20, 26, 0.09),
+    0 1px 1px rgba(0, 0, 0, 0.32)
+  );
+  --wa-sticker-meta-bg: light-dark(rgba(11, 20, 26, 0.55), #1f272a);
+
+  /* Pills & System Notices */
+  --wa-date-pill-bg: light-dark(rgba(255, 255, 255, 0.94), #161d22);
+  --wa-date-pill-text: light-dark(#54656f, #9ba6ad);
+  --wa-system-bg: light-dark(#fef3c7, #161d22);
+  --wa-system-text: light-dark(#54656f, #f5cb75);
+  --wa-system-neutral-bg: light-dark(rgba(255, 255, 255, 0.92), #161d22);
+  --wa-system-neutral-text: light-dark(#54656f, #9ba6ad);
+
+  /* Typography */
+  --wa-text-primary: light-dark(#0f171a, #f2f5f7);
+  --wa-text-secondary: light-dark(#5f6d75, #8a969d);
+  --wa-text-meta: light-dark(#667781, #8e9ba2);
+  --wa-text-meta-out: light-dark(#4e6e58, #a3c2b5);
+  --wa-text-muted: light-dark(#8696a0, #69757c);
+
+  /* Borders & Dividers */
+  --wa-border: light-dark(#e6eaec, #1b2328);
+  --wa-border-strong: light-dark(#cfd6da, #2b353b);
+
+  /* Brand & Accents (Harmonized forest-emerald #134d37 palette) */
+  --wa-brand-fill: #134d37;
+  --wa-brand-fill-hover: #196146;
+  --wa-teal: light-dark(#134d37, #48ad83);
+  --wa-teal-bright: light-dark(#134d37, #2b7a5b);
+  --wa-teal-hover: light-dark(#196146, #358f6c);
+  --wa-teal-soft: light-dark(rgba(19, 77, 55, 0.12), rgba(19, 77, 55, 0.45));
+  --wa-tick-read: #53bdeb;
+  --wa-link: light-dark(#027eb5, #53bdeb);
+  --wa-highlight-bg: light-dark(#ffeb3b, #c99700);
+  --wa-highlight-text: light-dark(#111b21, #0b1014);
+  --wa-match-ring: #358f6c;
+  --wa-voice-bar-played: light-dark(#111b21, #e8edef);
+  --wa-voice-bar-unplayed: light-dark(#b4bec2, #576268);
+  --wa-voice-bar-unplayed-out: light-dark(#89b88d, #487866);
+  --wa-voice-dot: #53bdeb;
+  --wa-voice-mic: #53bdeb;
+  --wa-danger: light-dark(#d93025, #f15c6d);
+
+  /* Scrollbar */
+  --wa-scroll-thumb: light-dark(rgba(11, 20, 26, 0.24), rgba(255, 255, 255, 0.2));
+  --wa-scroll-track: transparent;
+  accent-color: var(--wa-teal-bright);
+}
+
+/* Fallback for older browsers without light-dark() */
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --wa-app-bg: #e9e6df;
+    --wa-panel-bg: #ffffff;
+    --wa-panel-hover: #f4f5f6;
+    --wa-panel-active: #eef1f3;
+    --wa-header-bg: #ffffff;
+    --wa-subheader-bg: #f7f8f9;
+    --wa-input-bg: #f0f2f5;
+    --wa-search-bg: #f0f2f5;
+    --wa-composer-bg: #ffffff;
+    --wa-card-bg: #f4f6f7;
+    --wa-chat-bg: #f2ece3;
+    --wa-bubble-in: #ffffff;
+    --wa-bubble-out: #d8fdd2;
+    --wa-text-primary: #0f171a;
+    --wa-text-secondary: #5f6d75;
+    --wa-border: #e6eaec;
+    --wa-teal: #134d37;
+    --wa-brand-fill: #134d37;
+    --wa-brand-fill-hover: #196146;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --wa-app-bg: #080c0f;
+      --wa-panel-bg: #0b1014;
+      --wa-panel-hover: #161d22;
+      --wa-panel-active: #1f272a;
+      --wa-header-bg: #0b1014;
+      --wa-subheader-bg: #12181c;
+      --wa-input-bg: #1f272a;
+      --wa-search-bg: #1f272a;
+      --wa-composer-bg: #1f272a;
+      --wa-card-bg: #161d22;
+      --wa-chat-bg: #0b1014;
+      --wa-bubble-in: #1f272a;
+      --wa-bubble-out: #134d37;
+      --wa-text-primary: #f2f5f7;
+      --wa-text-secondary: #8a969d;
+      --wa-border: #1b2328;
+      --wa-teal: #48ad83;
+      --wa-brand-fill: #134d37;
+      --wa-brand-fill-hover: #196146;
+    }
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--wa-app-bg);
+  color: var(--wa-text-primary);
+  font-family:
+    'Segoe UI', 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom thin scrollbars */
+.wa-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--wa-scroll-thumb) var(--wa-scroll-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .wa-scroll {
+    scrollbar-width: auto;
+  }
+  .wa-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .wa-scroll::-webkit-scrollbar-track {
+    background: var(--wa-scroll-track);
+  }
+  .wa-scroll::-webkit-scrollbar-thumb {
+    background: var(--wa-scroll-thumb);
+    border-radius: 999px;
+  }
+}
+
+/*
+ * Responsive Ultra-Thin WhatsApp Doodle Wallpaper
+ * Uses bespoke airy monoline artwork matched to each screen class (mobile 9:16,
+ * tablet 4:3, desktop 16:9) tinted per theme via CSS mask-image.
+ */
+.wa-wallpaper {
+  background-color: var(--wa-chat-bg);
+  position: relative;
+}
+
+.wa-wallpaper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--wa-doodle-color);
+  -webkit-mask-image: url('/wa-doodle-mobile.png');
+  mask-image: url('/wa-doodle-mobile.png');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+@media (min-width: 768px) {
+  .wa-wallpaper::before {
+    -webkit-mask-image: url('/wa-doodle-tablet.png');
+    mask-image: url('/wa-doodle-tablet.png');
+  }
+}
+
+@media (min-width: 1280px) {
+  .wa-wallpaper::before {
+    -webkit-mask-image: url('/wa-doodle-desktop.png');
+    mask-image: url('/wa-doodle-desktop.png');
+  }
+}
+
+.wa-wallpaper-solid::before {
+  display: none;
+}
+
+/* Inline formatted message styles */
+.wa-link {
+  color: var(--wa-link);
+  text-decoration: none;
+  word-break: break-all;
+}
+.wa-link:hover {
+  text-decoration: underline;
+}
+
+.wa-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.08em 0.32em;
+  border-radius: 5px;
+  background-color: light-dark(rgba(11, 20, 26, 0.07), rgba(0, 0, 0, 0.28));
+}
+
+.wa-codeblock {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84em;
+  padding: 7px 9px;
+  margin: 4px 0;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  background-color: light-dark(rgba(11, 20, 26, 0.07), rgba(0, 0, 0, 0.3));
+}
+
+.wa-highlight {
+  background-color: var(--wa-highlight-bg);
+  color: var(--wa-highlight-text);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* Native <dialog> modal scroll containment */
+dialog.wa-lightbox:modal {
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+}
+
+dialog.wa-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.wa-lightbox::backdrop {
+  background-color: light-dark(rgba(255, 255, 255, 0.96), rgba(8, 12, 15, 0.96));
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Active search match pulse */
+@keyframes wa-match-flash {
+  0% {
+    box-shadow: 0 0 0 3px var(--wa-match-ring), var(--wa-bubble-shadow);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent, var(--wa-bubble-shadow);
+  }
+}
+
+.wa-bubble-active-match {
+  animation: wa-match-flash 1.6s ease-out;
+  outline: 2px solid var(--wa-match-ring);
+  outline-offset: 1px;
+}
